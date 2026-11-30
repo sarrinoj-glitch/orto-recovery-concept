@@ -105,3 +105,7 @@ html.a11y .rv { opacity:1 !important; transform:none !important; }
 .scan-lb .lb-n { right: 16px; top: 50%; transform: translateY(-50%); }
 .scan-lb .lb-c { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 14px; font-weight: 600; }
 @media (max-width: 640px) { .scan-lb .lb-p, .scan-lb .lb-n { top: auto; bottom: 8px; transform: none; } }
+
+/* сетка документа: колонка не растягивается шириной ленты сканов */
+.doc-layout > * { min-width:0; }
+.legal-doc .scanset { min-width:0; max-width:100%; }

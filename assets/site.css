@@ -1037,6 +1037,10 @@ html.a11y .rv { opacity:1 !important; transform:none !important; }
 .scan-lb .lb-c { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 14px; font-weight: 600; }
 @media (max-width: 640px) { .scan-lb .lb-p, .scan-lb .lb-n { top: auto; bottom: 8px; transform: none; } }
 
+/* сетка документа: колонка не растягивается шириной ленты сканов */
+.doc-layout > * { min-width:0; }
+.legal-doc .scanset { min-width:0; max-width:100%; }
+
   /* ===== Многостраничная версия ===== */
   .nav-links a.on { opacity:1; text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:2px; }
   .mm > a { display:inline-flex; align-items:center; gap:6px; font-weight:500; font-size:15px; opacity:.9; }
