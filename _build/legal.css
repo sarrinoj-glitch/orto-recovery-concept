@@ -79,3 +79,29 @@ html.a11y a { text-decoration:underline !important; text-underline-offset:3px; }
 html.a11y p, html.a11y li, html.a11y td { line-height:1.7 !important; }
 html.a11y :focus-visible { outline:3px solid #000 !important; outline-offset:2px; }
 html.a11y .rv { opacity:1 !important; transform:none !important; }
+
+/* Подписанные сканы документов: лента страниц + просмотр */
+.legal-doc .scanset { margin: 0 0 2em; padding: 22px; border-radius: 28px; background: #F3FAFB; border: 1px solid #DCE7EA; }
+.legal-doc .scanset-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.legal-doc .scanset-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #DDF3E6; color: #17603A; font-size: 13px; font-weight: 700; }
+.legal-doc .scanset-badge::before { content: ''; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat; }
+.legal-doc .scanset-title { margin: 10px 0 2px !important; font-size: 1.25rem; font-weight: 800; color: #0B3D4A; }
+.legal-doc .scanset-meta { margin: 0 !important; font-size: 14px; color: #56656B; }
+.legal-doc .scanset-strip { display: flex; gap: 12px; margin-top: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.legal-doc .scanset-strip a { position: relative; flex: 0 0 132px; scroll-snap-align: start; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 6px 20px -10px rgba(11,61,74,.35); transition: transform .2s; }
+.legal-doc .scanset-strip a:hover { transform: translateY(-3px); }
+.legal-doc .scanset-strip img { display: block; width: 100%; height: auto; aspect-ratio: 85/110; object-fit: cover; }
+.legal-doc .scanset-strip span { position: absolute; right: 6px; bottom: 6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: rgba(11,61,74,.85); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.legal-doc .scanset-note { margin: 8px 0 0 !important; font-size: 13px; color: #56656B; }
+.legal-doc .doc-note-lead { font-size: 15px; color: #56656B; }
+.legal-doc .doc-diplomas { display: grid; gap: 16px; margin: 1.2em 0; }
+@media (min-width: 640px) { .legal-doc .doc-diplomas { grid-template-columns: 1fr 1fr; } .legal-doc .doc-diplomas .doc-scan { max-width: none; margin: 0; } }
+.scan-lb { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: rgba(6,28,34,.92); }
+.scan-lb img { max-width: min(94vw, 900px); max-height: 88vh; border-radius: 8px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.scan-lb button { position: absolute; width: 48px; height: 48px; border: 0; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.scan-lb button:hover { background: rgba(255,255,255,.26); }
+.scan-lb .lb-x { top: 16px; right: 16px; }
+.scan-lb .lb-p { left: 16px; top: 50%; transform: translateY(-50%); }
+.scan-lb .lb-n { right: 16px; top: 50%; transform: translateY(-50%); }
+.scan-lb .lb-c { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 14px; font-weight: 600; }
+@media (max-width: 640px) { .scan-lb .lb-p, .scan-lb .lb-n { top: auto; bottom: 8px; transform: none; } }

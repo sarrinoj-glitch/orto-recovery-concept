@@ -1011,6 +1011,32 @@ html.a11y p, html.a11y li, html.a11y td { line-height:1.7 !important; }
 html.a11y :focus-visible { outline:3px solid #000 !important; outline-offset:2px; }
 html.a11y .rv { opacity:1 !important; transform:none !important; }
 
+/* Подписанные сканы документов: лента страниц + просмотр */
+.legal-doc .scanset { margin: 0 0 2em; padding: 22px; border-radius: 28px; background: #F3FAFB; border: 1px solid #DCE7EA; }
+.legal-doc .scanset-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.legal-doc .scanset-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #DDF3E6; color: #17603A; font-size: 13px; font-weight: 700; }
+.legal-doc .scanset-badge::before { content: ''; width: 14px; height: 14px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat; }
+.legal-doc .scanset-title { margin: 10px 0 2px !important; font-size: 1.25rem; font-weight: 800; color: #0B3D4A; }
+.legal-doc .scanset-meta { margin: 0 !important; font-size: 14px; color: #56656B; }
+.legal-doc .scanset-strip { display: flex; gap: 12px; margin-top: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.legal-doc .scanset-strip a { position: relative; flex: 0 0 132px; scroll-snap-align: start; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 6px 20px -10px rgba(11,61,74,.35); transition: transform .2s; }
+.legal-doc .scanset-strip a:hover { transform: translateY(-3px); }
+.legal-doc .scanset-strip img { display: block; width: 100%; height: auto; aspect-ratio: 85/110; object-fit: cover; }
+.legal-doc .scanset-strip span { position: absolute; right: 6px; bottom: 6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: rgba(11,61,74,.85); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.legal-doc .scanset-note { margin: 8px 0 0 !important; font-size: 13px; color: #56656B; }
+.legal-doc .doc-note-lead { font-size: 15px; color: #56656B; }
+.legal-doc .doc-diplomas { display: grid; gap: 16px; margin: 1.2em 0; }
+@media (min-width: 640px) { .legal-doc .doc-diplomas { grid-template-columns: 1fr 1fr; } .legal-doc .doc-diplomas .doc-scan { max-width: none; margin: 0; } }
+.scan-lb { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: rgba(6,28,34,.92); }
+.scan-lb img { max-width: min(94vw, 900px); max-height: 88vh; border-radius: 8px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.scan-lb button { position: absolute; width: 48px; height: 48px; border: 0; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.scan-lb button:hover { background: rgba(255,255,255,.26); }
+.scan-lb .lb-x { top: 16px; right: 16px; }
+.scan-lb .lb-p { left: 16px; top: 50%; transform: translateY(-50%); }
+.scan-lb .lb-n { right: 16px; top: 50%; transform: translateY(-50%); }
+.scan-lb .lb-c { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 14px; font-weight: 600; }
+@media (max-width: 640px) { .scan-lb .lb-p, .scan-lb .lb-n { top: auto; bottom: 8px; transform: none; } }
+
   /* ===== Многостраничная версия ===== */
   .nav-links a.on { opacity:1; text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:2px; }
   .mm > a { display:inline-flex; align-items:center; gap:6px; font-weight:500; font-size:15px; opacity:.9; }
@@ -1310,13 +1336,22 @@ html.a11y .rv { opacity:1 !important; transform:none !important; }
 .rph-note figcaption span { color:rgba(255,255,255,.85); }
 /* Информация для пациентов */
 .pdocs { list-style:none; padding:0; margin:32px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-.pdoc { display:flex; flex-direction:column; justify-content:space-between; gap:20px; padding:24px; border-radius:28px; background:#fff; box-shadow:0 10px 40px -20px rgba(11,61,74,.25); }
+.pdoc { display:flex; gap:20px; padding:22px; border-radius:28px; background:#fff; box-shadow:0 10px 40px -20px rgba(11,61,74,.25); }
 .pdoc b { font-size:18px; line-height:1.35; color:var(--deep); }
 .pdoc span { display:flex; flex-wrap:wrap; gap:12px; }
 .pdoc a { display:inline-flex; align-items:center; height:44px; padding:0 20px; border-radius:999px; font-weight:600; font-size:15px; text-decoration:none; }
 .pdoc-read { background:#E3F6F8; color:var(--deep); }
 .pdoc-dl { background:var(--deep); color:#fff; }
-@media (max-width:720px) { .pdocs { grid-template-columns:1fr; } }
+.pdoc-th { flex:0 0 104px; align-self:flex-start; height:auto !important; padding:0 !important; border-radius:12px !important; overflow:hidden; }
+.pdoc-th img { display:block; width:100%; aspect-ratio:85/110; object-fit:cover; border-radius:12px; box-shadow:0 8px 24px -12px rgba(11,61,74,.45); border:1px solid #DCE7EA; transition:transform .2s; }
+.pdoc-th:hover img { transform:translateY(-2px); }
+.pdoc-ic { display:block; width:104px; aspect-ratio:85/110; border-radius:12px; background:#EEF3F4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 24 24' fill='none' stroke='%23177E96' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8'/%3E%3C/svg%3E") center no-repeat; }
+.pdoc-body { flex:1; min-width:0; display:flex; flex-direction:column; justify-content:space-between; gap:16px; }
+.pdoc-body b { display:block; margin-top:8px; }
+.pdoc-body small { display:block; margin-top:4px; font-size:13px; color:#56656B; }
+.pdoc-ok { display:inline-flex; padding:4px 10px; border-radius:999px; background:#DDF3E6; color:#17603A; font-size:12px; font-weight:700; font-style:normal; }
+.pdoc-ok::before { content:'✓'; margin-right:5px; }
+@media (max-width:720px) { .pdocs { grid-template-columns:1fr; } .pdoc { padding:18px; gap:16px; } .pdoc-th, .pdoc-ic { flex-basis:84px; width:84px; } }
 /* Главная: политика и согласие */
 .hl { margin-top:24px; display:grid; gap:12px; }
 .hl-item { border-radius:24px; background:#fff; padding:20px 24px; box-shadow:0 10px 40px -20px rgba(11,61,74,.25); }

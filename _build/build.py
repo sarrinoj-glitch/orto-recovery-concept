@@ -313,10 +313,10 @@ STEPS2 = [('Расскажите, что беспокоит', 'Врач соби
           ('Разбираем снимки', 'МРТ, рентген, заключения — врач объяснит простыми словами, что на них видно.', 'cabinet.jpg'),
           ('План лечения и цена', 'Вы получаете курс процедур и знаете, сколько он стоит, до начала лечения.', 'c-shoulder.jpg')]
 
-PATIENT_DOCS = [('polozhenie', 'polozhenie.pdf', 'Положение о порядке предоставления платных медицинских услуг'),
-                ('prava-pacienta', 'prava-grazhdan.pdf', 'Права и обязанности граждан в сфере охраны здоровья'),
-                ('pravila', 'pravila.pdf', 'Правила внутреннего распорядка для пациентов и посетителей'),
-                ('dogovor', 'dogovor.pdf', 'Договор на оказание платных медицинских услуг (образец)')]
+PATIENT_DOCS = [('polozhenie', 'polozhenie.pdf', 'Положение о порядке предоставления платных медицинских услуг', 'Приказ № 02/09-26 от 01.09.2026'),
+                ('pravila', 'pravila.pdf', 'Правила внутреннего распорядка для пациентов и посетителей', 'Приказ № 01/09-26 от 01.09.2026'),
+                ('dogovor', 'dogovor.pdf', 'Договор на оказание платных медицинских услуг (образец)', 'Подписан генеральным директором'),
+                ('prava-pacienta', 'prava-grazhdan.pdf', 'Права и обязанности граждан в сфере охраны здоровья', '')]
 
 def legal_block(slug, title):
     d = next(x for x in LEGAL_DOCS if x['slug'] == slug)
@@ -328,8 +328,15 @@ def home_legal_html():
     return '<section class="sec" id="personal-data"><div class="wrap"><h2>Персональные данные</h2><div class="hl">%s</div></div></section>' % det
 
 def patient_docs_html():
-    # PDF из Word-файлов юристов; после подписания приказов заменяем на сканы с теми же именами
-    li = ''.join('<li class="pdoc rv"><b>%s</b><span><a class="pdoc-read" href="{P}dokumenty/%s/">Читать на сайте</a><a class="pdoc-dl" href="{P}docs/%s" target="_blank" rel="noreferrer">Скачать PDF</a></span></li>' % (t, s, f) for s, f, t in PATIENT_DOCS)
+    # Положение, Правила и договор — подписанные сканы (30.11.2026); права граждан — PDF из файла юристов
+    def card(sl, f, t, sig):
+        thumb = ('<img src="{P}docs/scan/%s/1-t.jpg" alt="" loading="lazy">' % sl) if sig else '<i class="pdoc-ic" aria-hidden="true"></i>'
+        badge = '<em class="pdoc-ok">Подписано, с печатью</em>' if sig else ''
+        meta = '<small>%s</small>' % sig if sig else ''
+        return ('<li class="pdoc rv"><a class="pdoc-th" href="{P}dokumenty/%s/" tabindex="-1" aria-hidden="true">%s</a><div class="pdoc-body"><div>%s<b>%s</b>%s</div>'
+                '<span><a class="pdoc-read" href="{P}dokumenty/%s/">%s</a><a class="pdoc-dl" href="{P}docs/%s" target="_blank" rel="noreferrer">Скачать PDF</a></span></div></li>'
+                % (sl, thumb, badge, t, meta, sl, 'Смотреть' if sig else 'Читать на сайте', f))
+    li = ''.join(card(*d) for d in PATIENT_DOCS)
     return '<section id="info" class="sec"><div class="wrap"><div class="sec-head rv"><div><p class="kicker">Документы</p><h2>Информация для пациентов</h2></div></div><ul class="pdocs">%s</ul></div></section>' % li
 
 def steps_html():
