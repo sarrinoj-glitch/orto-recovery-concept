@@ -574,7 +574,7 @@
     </nav>
 
     <div class="hero-body">
-      <span class="badge"><b>5,0</b>2ГИС · 121 оценка</span>
+      <span class="badge"><b>5,0</b>2ГИС · 125 оценок</span>
       <p class="kicker">Центр восстановительной медицины · Махачкала</p>
       <h1>Лечим боль в <span class="flip" data-words="спине|колене|плече|шее|пятке">спине</span><br><em>без операции</em></h1>
       <p class="lead">Травматолог-ортопед, физиотерапия и лечебная физкультура. Сначала находим причину, потом составляем план лечения — цену вы знаете до начала.</p>
@@ -600,7 +600,7 @@
       </label>
       <div class="rating">
         <strong>5,0</strong>
-        <div><span class="stars" aria-label="5 из 5">★★★★★</span><small>2ГИС, 121 оценка<br>Яндекс — 4,9</small></div>
+        <div><span class="stars" aria-label="5 из 5">★★★★★</span><small>2ГИС, 125 оценок<br>Яндекс — 5,0</small></div>
       </div>
       <div class="chips">
         <button class="chip" type="button">Болит спина</button>
@@ -917,8 +917,8 @@
   <div class="wrap">
     <div class="sec-head rv"><div><p class="kicker">Нам доверяют</p><h2>Отзывы живут на независимых площадках</h2></div></div>
     <div class="stats">
-      <article class="stat rv"><div><div class="num">5,0<small>2ГИС</small></div><div class="cap">121 оценка пациентов</div><div class="grid121" id="g121" aria-hidden="true"></div></div><a href="https://2gis.ru/makhachkala/firm/70000001060465369/tab/reviews" target="_blank" rel="noreferrer">Читать отзывы в 2ГИС →</a></article>
-      <article class="stat rv" style="--d:.08s"><div><div class="num">4,9<small>Яндекс</small></div><div class="cap">рейтинг на Яндекс Картах</div><div class="stars-big" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div></div><a href="https://yandex.ru/maps/org/orto_rekaveri/20949908898/reviews/" target="_blank" rel="noreferrer">Читать отзывы на Яндексе →</a></article>
+      <article class="stat rv"><div><div class="num">5,0<small>2ГИС</small></div><div class="cap">125 оценок пациентов</div><div class="grid121" id="g121" aria-hidden="true"></div></div><a href="https://2gis.ru/makhachkala/firm/70000001060465369/tab/reviews" target="_blank" rel="noreferrer">Читать отзывы в 2ГИС →</a></article>
+      <article class="stat rv" style="--d:.08s"><div><div class="num">5,0<small>Яндекс</small></div><div class="cap">рейтинг на Яндекс Картах</div><div class="stars-big" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div></div><a href="https://yandex.ru/maps/org/orto_rekaveri/20949908898/reviews/" target="_blank" rel="noreferrer">Читать отзывы на Яндексе →</a></article>
       <article class="stat rv" style="--d:.16s"><div><div class="num">1<small>врач</small></div><div class="cap">травматолог-ортопед, кистевой реабилитолог</div><div class="team" aria-hidden="true"><span style="background:var(--teal);color:#fff">ХА</span></div></div><a href="#doctors">Познакомиться →</a></article>
     </div>
 
@@ -1035,9 +1035,9 @@
   // Появление при прокрутке
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .15 })
   document.querySelectorAll('.rv').forEach((el) => location.hash === '#all' ? el.classList.add('in') : io.observe(el))
-  // 121 точка = 121 оценка в 2ГИС, загораются по очереди
+  // 125 точек = 125 оценок в 2ГИС, загораются по очереди
   const g = document.getElementById('g121')
-  for (let i = 0; i < 121; i++) { const d = document.createElement('i'); g.appendChild(d) }
+  for (let i = 0; i < 125; i++) { const d = document.createElement('i'); g.appendChild(d) }
   const dots = [...g.children]
   const fill = () => dots.forEach((d, i) => setTimeout(() => d.classList.add('on'), i * 12))
   if (location.hash === '#all') dots.forEach((d) => d.classList.add('on'))

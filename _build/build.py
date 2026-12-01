@@ -303,7 +303,7 @@ ICON = {
 }
 
 def stats_html():
-    items = [(5, 1, '', 'рейтинг в 2ГИС'), (121, 0, '', 'оценка пациентов'), (4.9, 1, '', 'на Яндекс Картах'), (5, 0, ' лет', 'стаж каждого врача'), (21, 0, '', 'методики восстановления'), (9, 0, '', 'направлений в одном центре')]
+    items = [(5, 1, '', 'рейтинг в 2ГИС'), (125, 0, '', 'оценок пациентов'), (5, 1, '', 'на Яндекс Картах'), (5, 0, ' лет', 'стаж каждого врача'), (21, 0, '', 'методики восстановления'), (9, 0, '', 'направлений в одном центре')]
     # стаж — «более 5 лет»: приставка ставится перед счётчиком
     li = ''.join('<li><b>%s<span data-count="%s" data-dec="%d">0</span>%s</b><span>%s</span></li>' % ('<small>более </small>' if lab == 'стаж каждого врача' else '', v, d, '<small>%s</small>' % suf if suf else '', lab) for v, d, suf, lab in items)
     return '<section><div class="wrap"><div class="cstats beam-border rv"><ul>%s</ul></div></div></section>' % li
@@ -468,8 +468,8 @@ def build_reviews():
     body = page_head(P, 'otzyvy/', 'Отзывы', 'Отзывы пациентов — на независимых площадках', 'Мы не пишем и не редактируем отзывы. Здесь собраны оценки центра и отзывы с площадок, где оставить отзыв может любой пациент.', [(None, 'Отзывы')])
     body += '''<section><div class="wrap">
     <div class="rv-rates">
-      <a href="%(gis)s" target="_blank" rel="noreferrer"><i style="background:#19AA1E">2Г</i><span><b>2ГИС</b><em>121 оценка</em></span><strong>★ 5,0</strong></a>
-      <a href="%(ya)s" target="_blank" rel="noreferrer"><i style="background:#FC3F1D">Я</i><span><b>Яндекс Карты</b><em>отзывы на карте</em></span><strong>★ 4,9</strong></a>
+      <a href="%(gis)s" target="_blank" rel="noreferrer"><i style="background:#19AA1E">2Г</i><span><b>2ГИС</b><em>125 оценок</em></span><strong>★ 5,0</strong></a>
+      <a href="%(ya)s" target="_blank" rel="noreferrer"><i style="background:#FC3F1D">Я</i><span><b>Яндекс Карты</b><em>отзывы на карте</em></span><strong>★ 5,0</strong></a>
       <a href="%(pd)s" target="_blank" rel="noreferrer"><i style="background:#1A5DD0">ПД</i><span><b>ПроДокторов</b><em>39 отзывов</em></span><strong class="go">↗</strong></a>
     </div>
     <p class="rv-date">Данные площадок на 1 ноября 2026 года.</p>
@@ -481,7 +481,7 @@ def build_reviews():
         <div class="pd-slot"><button type="button" class="btn-deep" data-pd="90155">Показать отзывы с ПроДокторов</button></div></div>
       <div class="rv-box"><h2>Яндекс Карты</h2><p>Отзывы и оценки с карточки центра на Яндекс Картах.</p>
         <div class="consent-frame rv-ya" data-title="Отзывы о центре на Яндекс Картах" data-src="https://yandex.ru/maps-reviews-widget/20949908898?comments"><p>Виджет отзывов загружается с серверов Яндекса и использует их cookie.</p><button type="button" class="btn-deep">Показать отзывы Яндекса</button></div></div>
-      <div class="rv-box rv-wide"><div><h2>2ГИС</h2><p>Оценка центра — 5,0 по 121 оценке пациентов. Отзывы можно прочитать на карточке центра в 2ГИС.</p></div>
+      <div class="rv-box rv-wide"><div><h2>2ГИС</h2><p>Оценка центра — 5,0 по 125 оценкам пациентов. Отзывы можно прочитать на карточке центра в 2ГИС.</p></div>
         <a class="rv-wa" href="%(gis)s" target="_blank" rel="noreferrer">Читать отзывы в 2ГИС ↗</a></div>
     </div>
   </div></section>
