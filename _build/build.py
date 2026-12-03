@@ -88,6 +88,7 @@ def methods_section():
 def fix(html, P):
     html = html.replace('{P}', P)
     html = html.replace('src="assets/', 'src="%sassets/' % P)
+    html = html.replace('href="assets/', 'href="%sassets/' % P)
     html = html.replace('href="#where"', 'href="%suslugi/"' % P)
     html = html.replace('href="#doctors"', 'href="%svrachi/"' % P)
     html = html.replace('box-shadow:0 8px 20px -10px rgba(11,61,74,.4)" href="#"', 'box-shadow:0 8px 20px -10px rgba(11,61,74,.4)" href="%svrachi/"' % P)
