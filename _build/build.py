@@ -311,7 +311,7 @@ def stats_html():
 STEPS2 = [('Расскажите, что беспокоит', 'Врач собирает жалобы и историю: когда началось, что усиливает боль, были ли травмы и операции.', 'room.jpg'),
           ('Осмотр и простой тест', 'Врач смотрит, как двигается сустав или спина, и проводит несложный физический тест.', 'stopa.jpg'),
           ('Разбираем снимки', 'МРТ, рентген, заключения — врач объяснит простыми словами, что на них видно.', 'cabinet.jpg'),
-          ('План лечения и цена', 'Вы получаете курс процедур и знаете, сколько он стоит, до начала лечения.', 'c-shoulder.jpg')]
+          ('План лечения и цена', 'Вы получаете курс процедур и знаете, сколько он стоит, до начала лечения.', 'rehab-biomag.jpg')]
 
 PATIENT_DOCS = [('polozhenie', 'polozhenie.pdf', 'Положение о порядке предоставления платных медицинских услуг', 'Приказ № 02/09-26 от 01.09.2026'),
                 ('pravila', 'pravila.pdf', 'Правила внутреннего распорядка для пациентов и посетителей', 'Приказ № 01/09-26 от 01.09.2026'),
@@ -342,7 +342,7 @@ def patient_docs_html():
 def steps_html():
     li = ''.join('<li class="st-step"><span class="n">%d</span><h3>%s</h3><p>%s</p><img src="assets/%s" alt="" loading="lazy"></li>' % (i + 1, t, d, img) for i, (t, d, img) in enumerate(STEPS2))
     # у шага может быть несколько фото: пока шаг активен, они сменяют друг друга (motion.js)
-    MORE = {1: ['back-thrust.jpg', 'rehab-knee.jpg'], 3: ['rehab-biomag.jpg', 'rehab-ems.jpg']}
+    MORE = {1: ['back-thrust.jpg', 'rehab-knee.jpg'], 3: ['rehab-ems.jpg']}
     imgs = ''.join(''.join('<img src="assets/%s" alt="%s" data-step="%d"%s%s>' % (f, t, i, ' class="on"' if i == 0 and k == 0 else '', ' loading="lazy"' if k else '') for k, f in enumerate([img] + MORE.get(i, []))) for i, (t, d, img) in enumerate(STEPS2))
     dots = ''.join('<i%s></i>' % (' class="on"' if i == 0 else '') for i in range(len(STEPS2)))
     return ('<section class="sec"><div class="wrap">'
@@ -533,7 +533,7 @@ def build_blog():
         <aside><nav class="bl-toc" aria-label="Содержание"><b>Содержание</b><ol>%s</ol></nav>%s</aside></div>
       <div class="bl-warn">Имеются противопоказания. Необходима консультация специалиста</div>
       <h2 class="bl-more">Читайте также</h2><div class="bl-grid two">%s</div>
-    </div></section>''' % (p['cover'], p['coverAlt'], p['html'], toc, cta, ''.join(blog_card(x) for x in more))
+    </div></section>''' % (p['cover'], p['coverAlt'], p['html'].replace('{P}photos/', '{P}assets/'), toc, cta, ''.join(blog_card(x) for x in more))
         write('blog/%s/index.html' % p['slug'], doc_html(P2, '%s — блог Орто-Рекавери' % p['title'], p['lead'], body))
 
 # ---------- страницы ----------
