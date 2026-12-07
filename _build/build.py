@@ -450,14 +450,30 @@ _eq_src = open(os.path.join(os.path.dirname(ROOT), 'orto-recovery-site', 'src', 
 EQUIPMENT = [dict(id=m[0], img=m[1], title=m[2], text=m[3], alt=m[4], services=re.findall(r"'([^']+)'", m[5]))
              for m in re.findall(r"\{ id: '([^']+)', image: asset\('/photos/([^']+)'\), title: '([^']+)', text: '([^']+)', alt: '([^']+)', services: \[([^\]]*)\] \}", _eq_src.split('export const EQUIPMENT')[1])]
 
+# Своя подборка фото для страницы услуги (как SERVICE_PHOTOS в orto-recovery-site/src/lib/clinic.ts)
+SERVICE_PHOTOS = {
+    'lechebnaya-fizkultura': dict(
+        title='Как проходит занятие',
+        text='Фото из зала лечебной физкультуры центра. Упражнения и нагрузку специалист подбирает индивидуально.',
+        photos=[
+            dict(img='lfk-1.jpg', title='Упражнения с резиновой лентой', text='На наклонной скамье, специалист контролирует положение спины', alt='Пациент выполняет упражнение с резиновой лентой на наклонной скамье, специалист придерживает спину'),
+            dict(img='lfk-2.jpg', title='Упражнение с лентой на ногу', text='С опорой на скамью: нагрузка на колено и голеностоп', alt='Пациент ставит ногу на скамью с эластичной лентой, специалист наблюдает за движением'),
+            dict(img='lfk-3.jpg', title='Упражнения с фитболом', text='Лёжа на спине: мышцы корпуса и ног', alt='Пациент лёжа удерживает фитбол ногами, специалист следит за техникой'),
+            dict(img='lfk-4.jpg', title='Растяжка у стены', text='Растяжка икроножных мышц под контролем специалиста', alt='Пациент выполняет растяжку икроножной мышцы у стены, рядом специалист'),
+        ]),
+}
+
 def equipment_html(service=None):
-    items = [e for e in EQUIPMENT if service is None or service in e['services']]
+    own = SERVICE_PHOTOS.get(service) if service else None
+    items = (own['photos'] if own else []) + [e for e in EQUIPMENT if service is None or service in e['services']]
     if not items:
         return ''
     cards = ''.join('<figure><img src="assets/%s" alt="%s" loading="lazy"><figcaption>%s</figcaption><small>%s</small></figure>' % (e['img'], e['alt'], e['title'], e['text']) for e in items)
+    title = own['title'] if own else ('На чём проводим процедуры' if service else 'Оборудование центра')
+    text = own['text'] if own else 'Фото из кабинетов центра. Аппарат и параметры процедуры подбирает врач по показаниям.'
     return '''<section class="sec"><div class="wrap"><h2 class="rv-vh">%s</h2>
-    <p class="rv-vp">Фото из кабинетов центра. Аппарат и параметры процедуры подбирает врач по показаниям.</p>
-    <div class="eq-grid">%s</div></div></section>''' % ('На чём проводим процедуры' if service else 'Оборудование центра', cards)
+    <p class="rv-vp">%s</p>
+    <div class="eq-grid%s">%s</div></div></section>''' % (title, text, ' eq-wide' if own else '', cards)
 
 def doctor_videos_html():
     return '''<section class="sec"><div class="wrap"><h2 class="rv-vh">Врачи объясняют</h2>
